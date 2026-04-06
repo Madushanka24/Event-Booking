@@ -28,11 +28,11 @@ router.post("/register", async (req, res, next) => {
       return res.status(400).json({ message: "User already exists" });
     }
 
-    // ✅ Create user (NO hashing here)
+    //  Create user (NO hashing here)
     const user = await User.create({
       name,
       email: normalizedEmail,
-      password, // plain password → model will hash it
+      password, 
     });
 
     res.status(201).json({
